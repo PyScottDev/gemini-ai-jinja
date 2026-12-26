@@ -1,5 +1,5 @@
 from fastapi import FastAPI, HTTPException, Request, Query
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, RedirectResponse, FileResponse
 from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
 from contextlib import asynccontextmanager
@@ -240,6 +240,13 @@ app.mount(
     StaticFiles(directory=GAMES_DIR, html=True),
     name="game_files"
 )
+
+@app.get("/robots.txt", include_in_schema=False)
+def robots_txt():
+    return FileResponse(
+        "app/static/robots.txt",
+        media_type="text/plain"
+    )
 
 
 # @app.get("/article/{article_id}/{level}", response_model=SimplifiedArticles)

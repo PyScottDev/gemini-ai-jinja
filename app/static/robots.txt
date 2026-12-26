@@ -1,0 +1,15 @@
+# Levelled News
+
+# Permitted search engines
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /choose
+Disallow: /docs
+Disallow: /redoc
+Disallow: /openapi.json
+
+# All other crawlers
+User-agent: *
+Disallow: /
